@@ -1,0 +1,43 @@
+[package]
+name = "tonic-logs"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"] }
+
+# TLS — same stack as tonic
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "logging", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "logging", "tls12"] }
+rustls-pemfile = "2"
+rustls-pki-types = "1"
+webpki-roots = "1"
+
+# HTTP/2
+h2 = "0.4"
+
+# Certificate parsing
+x509-parser = "0.18"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Output formatting
+owo-colors = "4"
+
+# Error handling
+anyhow = "1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# JSON output
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+rstest = "0.26"
+insta = { version = "1", features = ["json"] }
+rcgen = "0.13"
